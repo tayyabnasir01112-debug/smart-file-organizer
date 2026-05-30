@@ -1,0 +1,50 @@
+settings:
+  dry_run: false
+  log_file: logs/organizer.log
+  check_duplicates: true
+  hash_algorithm: sha256
+
+rules:
+  - name: "Images to Photos"
+    priority: 1
+    match:
+      extensions: [.jpg, .jpeg, .png, .gif, .webp, .bmp, .tiff]
+    action:
+      move_to: "~/Organized/Photos/{year}/{month}"
+      rename: "{stem}_{timestamp}{ext}"
+
+  - name: "PDFs to Documents"
+    priority: 2
+    match:
+      extensions: [.pdf]
+      min_size_kb: 5
+    action:
+      move_to: "~/Organized/Documents/PDFs"
+
+  - name: "Videos to Media"
+    priority: 3
+    match:
+      extensions: [.mp4, .mkv, .avi, .mov, .wmv]
+    action:
+      move_to: "~/Organized/Media/Videos"
+
+  - name: "Archives"
+    priority: 4
+    match:
+      extensions: [.zip, .tar, .gz, .rar, .7z]
+    action:
+      move_to: "~/Organized/Archives"
+
+  - name: "Code Files"
+    priority: 5
+    match:
+      extensions: [.py, .js, .ts, .java, .cpp, .go, .rs]
+    action:
+      move_to: "~/Organized/Dev/Code"
+
+  - name: "Spreadsheets"
+    priority: 6
+    match:
+      extensions: [.xlsx, .xls, .csv]
+    action:
+      move_to: "~/Organized/Documents/Spreadsheets"
